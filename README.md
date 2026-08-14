@@ -1,206 +1,66 @@
-# 🚨 Smart Campus Fire & Smoke Detection System
+<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-A real-time computer vision surveillance pipeline for detecting fire and smoke hazards on campus. The system runs a custom-trained **YOLOv8** object detection model behind a **FastAPI** backend, logs inference metadata to **MongoDB**, stores annotated evidence frames in **Supabase Cloud Storage**, sends **SMTP email alerts** with attached evidence, and exposes a **Streamlit** dashboard for live monitoring and analytics.
+<p align="center">
+<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+</p>
 
----
+## About Laravel
 
-## 🏗️ Architecture & Data Flow
+Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
 
-```
-   [ CCTV Camera / Client Upload ]
-                  │
-                  ▼
-         [ Streamlit Frontend ]
-                  │
-          (POST Image Stream)
-                  │
-                  ▼
-          [ FastAPI Backend ]
-                  │
-         ┌────────┴────────┬─────────────────────┐
-         ▼                 ▼                      ▼
-  [ YOLOv8 Engine ]  [ MongoDB Cluster ]  [ Supabase Cloud Bucket ]
- (Bounding Boxes)    (Inference Logs)     (Evidence Frame Storage)
-         │                 │                      │
-         │                 ▼                      ▼
-         │          [ Analytics UI ]     [ Public Asset URL ]
-         │
-         ▼
-[ Background Worker Thread ]
-         │
-         ▼
-[ Secure SMTP TLS Gateway ] ──► [ Security Alert Email ]
-```
+- [Simple, fast routing engine](https://laravel.com/docs/routing).
+- [Powerful dependency injection container](https://laravel.com/docs/container).
+- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
+- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
+- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
+- [Robust background job processing](https://laravel.com/docs/queues).
+- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
 
----
+Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
-## ⚡ Key Features
+## Learning Laravel
 
-- **Custom Object Detection** — YOLOv8 model fine-tuned to detect `fire` and `smoke` as separate classes, with bounding boxes and confidence scores.
-- **Async API Layer** — FastAPI backend with non-blocking `BackgroundTasks` so email alerts and logging never block the inference response.
-- **Cloud Evidence Storage** — Annotated frames are uploaded to Supabase Storage, generating a permanent, shareable URL per detection.
-- **Persistent Inference Logs** — Every prediction (detections, confidence, latency, timestamp) is written to MongoDB via the async `motor` driver.
-- **Live Dashboard** — A Streamlit UI with webcam/upload input, a threat detection timeline, latency charts, and raw log inspection.
-- **Automated Email Alerts** — SMTP notifications with the annotated image attached are dispatched whenever a frame is processed.
+Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
 
----
+You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
 
-## 📂 Repository Structure
+If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
 
-```
-├── yolov8n.pt              # Base YOLOv8 detection weights (pretrained)
-├── yolov8n-cls.pt          # Base YOLOv8 classification weights (pretrained)
-├── download_dataset.py     # Pulls the labeled dataset from Roboflow
-├── organize_dataset.py     # Sorts loose images into train/val fire & smoke folders
-├── train_model.py          # Trains the custom YOLOv8 detection model
-├── train_classifier.py     # Trains a YOLOv8 classification model variant
-├── export_model.py         # Exports trained weights (best.pt) to ONNX
-├── detect.py                # CLI script for running batch inference on a folder/image
-├── interface.py             # Standalone CLI inference runner (alternate entry point)
-├── main.py                  # FastAPI backend: inference endpoint, alerts, logging
-├── frontend.py               # Streamlit dashboard: live upload + analytics
-├── database.py               # Async MongoDB connection & log persistence
-├── storage.py                 # Supabase cloud storage upload logic
-├── requirements.txt            # Python dependencies
-└── README.md                    # This file
-```
+## Laravel Sponsors
 
-Trained weights are expected at `runmodel/detect/train/weights/best.pt` after running `train_model.py`; the backend and CLI scripts will fall back to `yolov8n.pt` if no custom weights are found.
+We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
 
----
+### Premium Partners
 
-## 🚀 Setup
+- **[Vehikl](https://vehikl.com/)**
+- **[Tighten Co.](https://tighten.co)**
+- **[WebReinvent](https://webreinvent.com/)**
+- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
+- **[64 Robots](https://64robots.com)**
+- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
+- **[Cyber-Duck](https://cyber-duck.co.uk)**
+- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
+- **[Jump24](https://jump24.co.uk)**
+- **[Redberry](https://redberry.international/laravel/)**
+- **[Active Logic](https://activelogic.com)**
+- **[byte5](https://byte5.de)**
+- **[OP.GG](https://op.gg)**
 
-### 1. Clone the repository
+## Contributing
 
-```bash
-git clone https://github.com/yourusername/SmartCampusFireSmokeDetection.git
-cd SmartCampusFireSmokeDetection
-```
+Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
 
-### 2. Create a virtual environment
+## Code of Conduct
 
-**Windows (PowerShell):**
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
+In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
 
-**Linux / macOS:**
-```bash
-python3 -m venv venv
-source venv/bin/activate
-```
+## Security Vulnerabilities
 
-### 3. Install dependencies
+If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
 
-```bash
-pip install --upgrade pip
-pip install -r requirements.txt
-```
+## License
 
-### 4. Configure environment variables
-
-This project requires credentials for MongoDB, Supabase, Roboflow, and SMTP email. **Do not hardcode these in source files.** Create a `.env` file in the project root:
-
-```env
-MONGO_DETAILS=mongodb://localhost:27017
-SUPABASE_URL=your-supabase-project-url
-SUPABASE_KEY=your-supabase-anon-key
-ROBOFLOW_API_KEY=your-roboflow-api-key
-SENDER_EMAIL=your-alert-sender@gmail.com
-SENDER_PASSWORD=your-gmail-app-password
-RECEIVER_EMAIL=your-alert-recipient@example.com
-```
-
-> ⚠️ **Security note:** Add `.env` to `.gitignore` before your first commit. Never commit real API keys, database URLs, or email app passwords to a public repository — rotate any credentials that have already been exposed.
-
-### 5. Start MongoDB
-
-Make sure a local MongoDB instance is running at `mongodb://localhost:27017` (or update `MONGO_DETAILS` to point at your own cluster).
-
----
-
-## 🧠 Training Your Own Model (optional)
-
-If you want to retrain the detector on your own data instead of using the provided weights:
-
-```bash
-python download_dataset.py     # pulls the labeled dataset from Roboflow
-python organize_dataset.py     # only needed if working from a flat image folder
-python train_model.py          # trains the YOLOv8 detector
-python export_model.py         # optional: export best.pt to ONNX
-```
-
-Trained weights are saved to `runmodel/detect/train/weights/best.pt`.
-
----
-
-## ▶️ Running the System
-
-Run the backend and frontend in separate terminals (with the virtual environment activated in both).
-
-**Terminal 1 — API backend:**
-```bash
-python main.py
-```
-Starts the FastAPI server at `http://127.0.0.1:8000`, loads the YOLO model, and connects to MongoDB.
-
-**Terminal 2 — Dashboard:**
-```bash
-streamlit run frontend.py
-```
-Opens the dashboard in your browser, usually at `http://localhost:8501`.
-
----
-
-## 🧪 Using the Dashboard
-
-1. Go to the **Live Camera Stream & Upload** tab.
-2. Upload an image or capture a frame from your webcam.
-3. The frame is sent to the backend for inference; detected objects, confidence scores, and the annotated image are displayed.
-4. Switch to the **System Analytics & Logs** tab and click **Sync & Refresh Analytics Dashboard** to view historical inference logs, detection timelines, and latency metrics pulled from MongoDB.
-
----
-
-## 🔌 API Reference
-
-### `POST /predict-frame`
-Accepts a multipart image file, runs detection, uploads the annotated frame to Supabase, logs the result to MongoDB, and triggers an email alert.
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": {
-    "filename": "frame.jpg",
-    "cloud_url": "https://.../evidence.jpg",
-    "timestamp": 1735689600.0,
-    "total_objects_detected": 1,
-    "inference_time_seconds": 0.842,
-    "detections": [
-      {"object_type": "fire", "confidence": 0.87, "bbox": [x1, y1, x2, y2]}
-    ]
-  }
-}
-```
-
-### `GET /fetch-logs`
-Returns the 10 most recent inference logs from MongoDB.
-
----
-
-## 📦 Requirements
-
-Key dependencies (see `requirements.txt` for full pinned versions):
-
-- `fastapi`, `uvicorn` — API server
-- `ultralytics` — YOLOv8 model
-- `motor`, `pymongo` — MongoDB async driver
-- `supabase` — cloud storage client
-- `streamlit` — dashboard UI
-- `roboflow` — dataset download for training
-- `Pillow`, `torch`, `torchvision` — image processing & model backend
-
----
-
+The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
